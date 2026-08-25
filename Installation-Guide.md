@@ -74,5 +74,3 @@ npm install
 npm start
 ```
 ```
-
-***
