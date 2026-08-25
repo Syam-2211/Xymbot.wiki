@@ -35,3 +35,28 @@ async(conn, mek, m, { from, q, reply, isOwner }) => {
         reply("❌ An error occurred!");
     }
 });
+
+
+📦 Understanding the Context Object
+Notice the variables we pull from the context object in the function signature: async(conn, mek, m, { from, q, reply, isOwner }). Here is what those variables do:
+
+conn: The main Baileys socket object. You can use this for advanced functions like conn.sendMessage().
+mek: The raw message object from Baileys.
+m: The formatted message object (easier to read).
+from: The JID (WhatsApp ID) of the current chat or group.
+q: The text the user sent after the command (e.g., if they send .hello John, q will be "John").
+reply(text): A shortcut function to quickly reply to the user.
+isOwner: A boolean (true or false) that checks if the sender is the bot owner.
+🖼️ Working with Media
+If you want your plugin to download an image or video that the user replied to (e.g., a sticker maker), you can use the m.quoted.download() helper:
+
+javascript
+// Check if the user replied to an image
+if (m.quoted && m.quoted.type === 'imageMessage') {
+    // Download the image to the local /tmp folder
+    let mediaPath = await m.quoted.download();
+    
+    // ... Do something with the image file ...
+}
+🔄 Live Reloading
+Xymbot is designed so that handler-style plugins will automatically clear their cache when the bot connects. However, for cmd() style plugins, it is highly recommended to restart the bot (npm start or pm2 restart sneha-bot) whenever you create or edit a file to ensure the command is registered to the menu properly!
