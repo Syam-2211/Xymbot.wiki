@@ -73,3 +73,21 @@ git pull origin main
 npm install
 npm start
 ```
+
+---
+
+## ⚡ Method 3: GitHub Actions Deployment (100% Free)
+
+Xymbot comes with a built-in workflow to run the bot directly on GitHub servers using GitHub Actions. This method is completely free and requires zero external hosting!
+
+### How to Deploy via GitHub Actions:
+1. **Fork** this repository to your own GitHub account.
+2. Edit the `config.js` in your forked repo and add your WhatsApp number to `global.owner`.
+3. Go to the **Actions** tab at the top of your forked repository.
+4. Click on **Run Xymbot** in the left sidebar.
+5. Click the **Run workflow** dropdown on the right and click the green button.
+6. The job will start building. Click on the running job and expand the `Start the Bot` section in the logs to see the terminal output.
+7. Scan the QR code shown in the GitHub logs using your WhatsApp Linked Devices.
+
+### 🕒 The 6-Hour Limit
+*Note: GitHub Actions kills all background processes after 6 hours. To prevent your bot from going offline, our workflow is configured with a `cron` schedule that automatically triggers a fresh restart every 5 hours. You may still need to rescan the QR code if your WhatsApp session gets invalidated.*
