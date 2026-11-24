@@ -1,46 +1,73 @@
-# ⚙️ Configuration Guide
-Before running Xymbot, you need to configure the bot to recognize you as the owner and set up necessary API keys for advanced features like AI.
-All primary settings are located in the `config.js` file in the root directory of the bot.
+# ⚙️ Configuration & Customization Guide
+
+## 1. Environment Variables (`.env`)
+
+```env
+# Pairing and Connection
+SESSION_ID=                     # Leave blank for terminal QR code / Pairing Code
+PORT=8000                       # Web health check port
+
+# Bot Credentials
+BOT_NAME=🕊🦋⃝♥⃝ѕиєнα🍁♥⃝🦋⃝🕊   # Display name of the bot
+OWNER_NUMBER=919947121619       # Owner phone number (country code without +)
+OWNER_NAME=Syam Ser             # Owner display name
+PACKNAME=✪⃝⸸ꜛꪶ͢𝐒𝐘͔𝐀𝐌 𝐒𝐄𝐑͢ꫂꜜ™       # Sticker pack metadata
+PREFIX=.                        # Command prefix (e.g. . or ! or #)
+WORKTYPE=public                 # Access mode: public | private | sudo
+SUDO=919947121619               # Comma-separated sudo numbers
+
+# Security & Behavior
+AUTO_READ_STATUS=true           # Automatically view contact status updates
+ANTI_DELETE=true                # Capture deleted messages in chats
+ANTI_LINK=false                 # Global anti-link default
+AUTO_REACT=false                # Automatic emoji reactions
+```
+
 ---
-## 📝 Basic Settings
-Open `config.js` in any text editor and look for these lines:
-```javascript
-global.owner = ['919947121619'] // Replace with your WhatsApp number (Include country code, no +)
-global.ownerName = '🤍⃞𝄟ꪶ𝐒͢ʏ᪳ᴀ͓ᴍ͎ ͢𝐒ᴇ͓ꪳʀ͎𖦻⃞🍓' // Your display name
-global.botName = '🕊🦋⃝♥⃝ѕиєнα🍁♥⃝🦋⃝🕊' // The bot's display name
-global.WORKTYPE = 'public' // Set to 'private' if you only want the bot to reply to you
-Important: When entering your phone number in global.owner, do not include the + sign, spaces, or dashes.
 
+## 2. Auto-Mention Reply (`.cmention`)
 
-## 🧠 Setting Up AI (Gemini / OpenAI)
-/To use the .ai command, you must provide an API key. We recommend Google Gemini because it offers a very generous free tier.
+### How to Configure:
+* **Set Text Reply**:
+  ```text
+  .cmention set Hello there! I am currently busy, please leave a message.
+  ```
+* **Set Media Reply (Voice Note, Video, Photo, Sticker, Document)**:
+  1. Reply to any media message in chat.
+  2. Type `.cmention set`.
+* **View Current Reply**:
+  ```text
+  .cmention get
+  ```
+* **Delete Custom Reply**:
+  ```text
+  .cmention del
+  ```
+* **Set Random Media Pool Mode**:
+  ```text
+  .cmention type audio   # Audio voice notes only
+  .cmention type video   # Round video / videos only
+  .cmention type both    # Random audio or video
+  ```
+* **Test Mention Function**:
+  Type `.me` in any DM or group chat. The bot tags itself and immediately triggers your configured response.
 
-1. Using Google Gemini (Recommended & Free)
-Go to [Google AI Studio](https://aistudio.google.com/apikey).
-Sign in with your Google Account.
-Click Create API Key and copy the generated key (it starts with AIzaSy...).
-Paste the key into your config.js file:
-javascript
-global.GEMINI_API_KEY = 'AIzaSyXXXXXXXXXXXXXXXXXXXXX'
-2. Using OpenAI (ChatGPT)
-If you have a paid OpenAI account with available credits, you can use GPT-3.5/GPT-4 instead.
+---
 
-Go to [OpenAI API Keys](https://platform.openai.com/api-keys).
-Create a new secret key and copy it.
-Paste the key into your config.js file:
-javascript
-global.OPENAI_API_KEY = 'sk-proj-XXXXXXXXXXXXXXXXXXXXX'
-(Note: If you provide both keys, the bot will attempt to use OpenAI first, and will automatically fall back to Gemini if your OpenAI quota runs out).
+## 3. Dynamic Menu Customization
 
-## 🗄️ Database & Settings
-Xymbot uses a lightweight local JSON database to remember group settings (like anti-link, welcome messages, etc.).
+### Visual Styles (`.setmenu <style>`):
+1. `hydro` (Default aesthetic with border frames)
+2. `nano` (Tech monospace style)
+3. `ourin` (RPG character status layout with EXP, Level, Mana)
+4. `alya` (Minimalist cute Japanese style)
+5. `yori` (Multi-device clover theme)
+6. `velynbot` (Crystal purple theme)
+7. `queen anita` (Royal crown layout)
+8. `trinity` (System tree directory navigation)
+9. `maochan` (Cyber-shrine layout)
 
-javascript
-global.db = { data: { chats: {}, users: {} } }
-You generally do not need to touch this line. If you ever need to completely reset the bot's memory of all groups, you can delete the database.json file that gets automatically generated when the bot runs.
-
-## 🔄 Applying Changes
-Whenever you make a change to config.js, you must restart the bot for the changes to take effect!
-
-If running in a normal terminal: Press Ctrl + C, then type npm start.
-If running via PM2: Type pm2 restart sneha-bot / xymbot.
+### Delivery Methods (`.setmenumethod <method>`):
+* `button`: Interactive WhatsApp list menu with category buttons.
+* `card`: Document card layout with official newsletter attribution and high-resolution thumbnail.
+* `text`: Classic image banner with formatted markdown text and accompanying theme audio.
