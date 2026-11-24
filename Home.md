@@ -1,48 +1,40 @@
-# 🕊🦋⃝♥⃝ѕиєнα🍁♥⃝🦋⃝🕊 (Xymbot) - Official Wiki
+# Welcome to the XYMBOT (Sneha Bot) Wiki!
 
-Welcome to the official documentation for **Xymbot**! This Wiki contains everything you need to know about setting up, configuring, and using the bot.
-
-## 📌 Table of Contents
-
-1. [Introduction](#-introduction)
-2. [Quick Links](#-quick-links)
-3. [Features](#-features)
-4. [Getting Help](#-getting-help)
+**XYMBOT** (🕊🦋⃝♥⃝ѕиєнα🍁♥⃝🦋⃝🕊) is an enterprise-grade, modular, plugin-powered WhatsApp Multi-Device assistant built on `@whiskeysockets/baileys`. It provides automated group moderation, universal media downloading across 13+ services, AI vision & generation tools, Ultra HD canvas logo makers, interactive multiplayer games, and customizable mention responses.
 
 ---
 
-## 🌟 Introduction
+## ⚡ Quick Navigation
 
-Xymbot is a powerful, multi-purpose WhatsApp bot built using Node.js and the Baileys library. It is designed to handle group management, media downloads, AI conversations, and much more with a beautiful and responsive user experience.
-
-Whether you are a normal user looking for a list of commands, or a developer wanting to deploy your own instance, you are in the right place!
-
----
-
-## 🔗 Quick Links
-
-Use the sidebar on the right to navigate the Wiki, or click the links below:
-
-* **[Installation Guide](Installation-Guide)** - Step-by-step instructions on how to deploy the bot (Heroku, VPS, Windows).
-* **[Configuration](Configuration)** - How to set up your `config.js` and add API keys (like Gemini/OpenAI).
-* **[Command Reference](Commands)** - A full list of all available commands and how to use them.
-* **[Troubleshooting & FAQ](FAQ)** - Solutions to common errors and problems.
-* **[Developer Guide](Developer-Guide)** - Learn how to write your own custom plugins.
+| Wiki Page | Description |
+| :--- | :--- |
+| [Commands List](Commands-List) | Comprehensive index of all 127+ commands with arguments & permissions |
+| [Configuration & Customization](Configuration-&-Customization) | Guide to `.env`, `config.js`, auto-mentions, and dynamic menu styles |
+| [Deployment Guide](Deployment-Guide) | Run locally, on VPS (PM2), Docker, Railway, or Render |
+| [Troubleshooting & FAQ](Troubleshooting-&-FAQ) | Fix pairing issues, FFmpeg dependencies, canvas, and anti-ban limits |
 
 ---
 
-## ✨ Features
+## 🌟 Architecture Highlights
 
-* **Advanced Group Management:** Anti-link, anti-delete, welcome/goodbye messages, and mute controls.
-* **Media Downloaders:** Download high-quality videos and audio from YouTube, Instagram, Facebook, and TikTok.
-* **AI Integration:** Chat with Google Gemini directly in WhatsApp.
-* **Sticker Maker:** Instantly convert images and videos into WhatsApp stickers.
-* **Poll-based Menus:** Clean, interactive native WhatsApp polls for settings and modes.
+* **Modular Plugin System**: Every feature is an isolated plugin in `/plugins/`, enabling dynamic reloading and zero-downtime additions.
+* **Anti-Ban Protection Engine**:
+  * Command burst rate-limiting (maximum 4 commands per 10 seconds per user).
+  * Auto-cooldown on mass mentions (`.tagall` and `.hidetag` capped at safe member quotas with 45s intervals).
+  * Safe mention reply interval (8 seconds per chat) preventing automated flood bans.
+* **Multi-Platform Universal Downloader**:
+  * Unified `.dl <url>` engine auto-detects and extracts content from TikTok, Instagram, Facebook, Twitter/X, Pinterest, MediaFire, Spotify, YouTube, Threads, Mega, SoundCloud, Videy, and Sfile.
+* **Ultra HD Canvas Graphics**:
+  * Over 50 unique styles (`.neon`, `.fire`, `.cyber`, `.dragon`, etc.) rendered via `@napi-rs/canvas` and Pixabay photo backdrops.
+* **Anti-ViewOnce Recovery**:
+  * Seamless unwrapping of modern WhatsApp ephemeral stubs (`viewOnceMessage`, `viewOnceMessageV2`, `viewOnceMessageV2Extension`, audio voice notes, text).
+* **Multi-Style Dynamic Menu**:
+  * 9 rotating visual designs (Hydro, Nano, Ourin, Alya, Yori, Velynbot, Queen Anita, Trinity, Maochan).
+  * 3 interactive delivery methods (Button list, rich card with newsletter context, and image banner text).
 
 ---
 
-## 🆘 Getting Help
-
-If you've read through the Wiki and still need help:
-1. Check the [Issues tab](../../issues) to see if someone else has had the same problem.
-2. Open a new Issue describing your problem in detail.
+## 👤 Author & Support
+* **Developer**: Syam Ser (複| xʏᴀᴍツ)
+* **GitHub**: [github.com/Syam-2211](https://github.com/Syam-2211)
+* **WhatsApp**: [wa.me/919947121619](https://wa.me/919947121619)
